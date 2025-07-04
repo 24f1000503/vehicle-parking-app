@@ -1,0 +1,56 @@
+{% extends userbase.html %}
+{% block content %}
+<div style="display: flex; justify-content: center;">
+    <h1>Recent parking history</h1>
+</div>
+<div>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Location</th>
+                <th>Vehicle_no.</th>
+                <th>Timestamp</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{% for user in %}}
+            <tr>
+                <td>{{}}</td>
+                <td>{{}}</td>
+                <td>{{}}</td>
+                <td>{{}}</td>
+                <td><button href="/Release" type="button" class="btn btn-primary">{{Status}}</button></td>
+            </tr>
+            {{% end for %}}
+        </tbody>
+    </table>
+</div>
+<div style="display: flex; justify-content: center;">
+    <h1>Parking Lots @ {{search.value}}</h1>
+</div>
+<div>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Address</th>
+                <th>Availability</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{% fro id in {{}} %}}
+            <tr>
+                <td>{{}}</td>
+                <td>{{}}</td>
+                <td>{{}}</td>
+                <td><button href="/book" type="button" class="btn btn-info">Info</button></td>
+            </tr>
+            {{end for}}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

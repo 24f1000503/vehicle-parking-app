@@ -1,0 +1,22 @@
+{% extends "template.html" %}
+{% block body %}
+<div class="container mt-2">
+    <h1>Welcome to NowPark!</h1>
+    <h3>Sign In</h3>
+    <form method="POST" action="/signin">
+        <div class="mb-3">
+            <label for="username" class="form-label">Username</label>
+            <input placeholder="Enter your registered email" type="email" class="form-control" id="username" name="username" aria-describedby="emailHelp">
+        </div>
+        <div class="mb-3">
+            <label for="password" class="form-label">Password</label>
+            <input name="password" type="password" class="form-control" id="password">
+        </div>
+        <div class="mb-3">
+            <p>Don't have an account?<a href="/signup">Sign up</a></p>
+        </div>
+
+        <button type="submit" class="btn btn-primary" >Submit</button>
+    </form>
+</div>
+{% endblock %}
